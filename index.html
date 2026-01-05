@@ -1,0 +1,972 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<!-- Floating Balloons -->
+<img src="images/balloon.png" class="floating-balloon" style="left:5%; top:70%;">
+<img src="images/balloon.png" class="floating-balloon" style="right:5%; top:80%;">
+<meta charset="UTF-8">
+<title>Phonics – Level 2</title>
+
+<style>
+body{
+  margin:0;
+  font-family:'Comic Sans MS', cursive;
+  background:linear-gradient(120deg,#ff9a9e,#fad0c4,#a1c4fd);
+  text-align:center;
+}
+header{
+  background:#ff5722;
+  color:white;
+  padding:22px;
+  font-size:2.6rem;
+}
+.page{ display:none; }
+.page.active{ display:block; }
+.section{
+  position:relative;   /* ✅ FIX */
+  background:white;
+  margin:40px auto;
+  padding:30px;
+  width:85%;
+  border-radius:30px;
+}
+button{
+  padding:16px 26px;
+  margin:10px;
+  font-size:1.4rem;
+  border:none;
+  border-radius:20px;
+  cursor:pointer;
+}
+button:hover{ transform:scale(1.1); }
+
+.vowel{ background:#4caf50; color:white; }
+.letter{ background:#2196f3; color:white; }
+.option{ background:#9c27b0; color:white; }
+
+.arrow-btn{
+  width:80px;height:80px;border-radius:50%;
+  background:#ff5fa2;color:white;
+  font-size:2.5rem;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  cursor:pointer;
+}
+
+/* WORD DISPLAY */
+#word{
+  font-size:3.8rem;
+  color:#ff2d7a;
+  font-weight:bold;
+  letter-spacing:6px;
+  margin:20px;
+}
+
+#imageBox img,
+#quizImage img{
+  width:220px;
+  margin-top:20px;
+}
+
+#stars{ font-size:1.8rem; color:gold; }
+
+/* 🎬 VIDEO UPGRADE */
+.video-wrapper{
+  position:relative;
+  width:100%;
+  height:480px;
+}
+
+.video-box{
+  position:absolute;
+  inset:0;
+
+  background:linear-gradient(135deg,#84fab0,#8fd3f4);
+  border-radius:35px;
+
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+
+  font-size:3rem;
+  overflow:hidden;
+
+  z-index:5;
+}
+
+
+/* PLAY BUTTON */
+.play-overlay{
+  position:absolute;
+  top:50%;
+  left:50%;
+  translate:-50% -50%;
+
+  width:120px;
+  height:120px;
+  border-radius:50%;
+  background:#ff4081;
+  color:white;
+  font-size:3rem;
+
+  border:none;
+  cursor:pointer;
+  z-index:20;
+  pointer-events:auto;
+
+  animation:playPulse 1.5s infinite;
+}
+
+@keyframes playPulse{
+  0%,100%{ box-shadow:0 0 0 0 rgba(255,64,129,0.6); }
+  50%{ box-shadow:0 0 0 18px rgba(255,64,129,0); }
+}
+
+
+
+
+/* ANIMATIONS */
+@keyframes pulse{
+  0%{ scale:1; }
+  50%{ scale:1.06; }
+  100%{ scale:1; }
+}
+
+
+
+@keyframes fadeIn{
+  from{ opacity:0; }
+  to{ opacity:1; }
+}
+/* 👩‍🏫 TEACHER ANIMATION */
+.teacher{
+  position:absolute;
+  bottom:20px;
+  left:30px;
+
+  width:150px;
+
+  z-index:15;          /* 👈 ABOVE VIDEO */
+  pointer-events:none; /* 👈 DOES NOT BLOCK BUTTONS */
+
+  animation:teacherBounce 2s infinite;
+}
+
+
+@keyframes teacherBounce{
+  0%,100%{ transform:translateY(0); }
+  50%{ transform:translateY(-12px); }
+}
+/* 🖼️ IMAGE INSIDE VIDEO */
+#videoImage img{
+  width:180px;
+  margin-top:20px;
+  animation:bounce 1.2s infinite;
+}
+
+@keyframes bounce{
+  0%,100%{ transform:translateY(0); }
+  50%{ transform:translateY(-12px); }
+}
+
+.mute-btn{
+
+  width:70px;
+  height:70px;
+  border-radius:50%;
+
+  background:#ff9800;
+  color:white;
+  font-size:1.5rem;
+
+  display:flex;
+  align-items:center;
+  justify-content:center;
+
+  cursor:pointer;
+  box-shadow:0 8px 20px rgba(0,0,0,0.3);
+}
+
+#pauseBtn{
+  background:#3f51b5;
+  animation:none;
+}
+/* ⏸ PAUSE BUTTON FIX */
+.pause-btn{
+
+  width:90px;
+  height:90px;
+  border-radius:50%;
+
+  background:#3f51b5;
+  color:white;
+
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  gap:4px;
+
+  cursor:pointer;
+  box-shadow:0 10px 25px rgba(0,0,0,0.35);
+}
+
+.pause-btn .icon{
+  font-size:1.8rem;
+  line-height:1;
+}
+
+.pause-btn .text{
+  font-size:0.9rem;
+  font-weight:bold;
+  line-height:1;
+}
+/* Resume (Paused state) */
+.pause-btn.paused{
+  background:#4caf50;
+  animation:pulseResume 1.5s infinite;
+}
+
+/* Resume pulse animation */
+@keyframes pulseResume{
+  0%{ transform:scale(1); }
+  50%{ transform:scale(1.08); }
+  100%{ transform:scale(1); }
+}
+.sticker{
+  .dance-right{
+  animation:slideIn 0.6s ease;
+}
+
+@keyframes slideIn{
+  from{
+    transform:translateX(120px);
+    opacity:0;
+  }
+  to{
+    transform:translateX(0);
+    opacity:1;
+  }
+}
+  position:absolute;
+  width:70px;
+  animation:float 4s ease-in-out infinite;
+}
+
+
+@keyframes float{
+  0%{ transform:translateY(0); }
+  50%{ transform:translateY(-20px); }
+  100%{ transform:translateY(0); }
+}
+button:active{
+  animation:jump 0.3s;
+}
+
+@keyframes jump{
+  50%{ transform:translateY(-12px); }
+}
+.star-pop{
+  animation:pop 0.6s ease-out;
+}
+
+@keyframes pop{
+  0%{ transform:scale(0.2); opacity:0; }
+  70%{ transform:scale(1.4); opacity:1; }
+  100%{ transform:scale(1); }
+}
+.floating-balloon{
+  position:absolute;
+  bottom:-120px;
+  width:80px;
+  animation:balloonRise 8s linear infinite;
+  opacity:0;
+}
+
+@keyframes balloonRise{
+  0%{
+    transform:translateY(0);
+    opacity:0;
+  }
+  10%{ opacity:1; }
+  80%{ opacity:1; }
+  100%{
+    transform:translateY(-130vh);
+    opacity:0;
+  }
+}
+
+.decor-layer{
+  position:absolute;
+  inset:0;
+  overflow:hidden;
+  pointer-events:none;
+  z-index:3;   /* ⭐ ABOVE white background */
+}
+
+/* content always above stars */
+.section > *:not(.decor-layer){
+  position:relative;
+  z-index:10;
+}
+
+.random-star{
+  position:absolute;
+  width:40px;
+  opacity:0;
+  animation:starLife 3s ease-in-out;
+}
+
+@keyframes starLife{
+  0%{ opacity:0; transform:scale(0.3); }
+  30%{ opacity:1; transform:scale(1); }
+  70%{ opacity:1; }
+  100%{ opacity:0; transform:scale(0.3); }
+}
+#dance-right{
+  position:absolute;
+  top:35%;            /* vertically centered */
+  right:30px;         /* RIGHT SIDE of white card */
+  display:none;       /* hidden by default */
+  z-index:15;         /* above decorations, below UI text */
+}
+
+#dance-right img{
+  width:140px;        /* adjust if needed */
+}
+#dance-right{
+  animation:slideIn 0.4s ease;
+}
+
+@keyframes slideIn{
+  from{ transform:translateX(60px); opacity:0; }
+  to{ transform:translateX(0); opacity:1; }
+}
+
+.video-controls{
+  position:absolute;
+  right:-110px;   /* 👈 PUSH OUTSIDE VIDEO */
+  top:50%;
+  transform:translateY(-50%);
+
+  display:flex;
+  flex-direction:column;
+  gap:20px;
+
+  z-index:50;
+}
+
+
+
+#sceneText{
+  min-height:80px;   /* prevents jump */
+  display:flex;
+  align-items:center;
+  justify-content:center;
+}
+
+
+</style>
+</head>
+
+<body>
+<!-- Decorative Animation Layer -->
+<header>🌟 Phonics – Level 2 🌟</header>
+<p><b>Early Reading Starts Here!</b></p>
+
+<!-- PAGE 1 -->
+<div id="page1" class="page active">
+  <div class="section">
+    <div class="decor-layer">
+    <img src="images/balloon.png" class="floating-balloon" style="left:5%;">
+    <img src="images/balloon.png" class="floating-balloon" style="right:5%; animation-delay:2s;">
+  </div>
+    <h2>🔤 Short Vowels</h2>
+    <button class="vowel" onclick="vowelClick('a')">A</button>
+    <button class="vowel" onclick="vowelClick('e')">E</button>
+    <button class="vowel" onclick="vowelClick('i')">I</button>
+    <button class="vowel" onclick="vowelClick('o')">O</button>
+    <button class="vowel" onclick="vowelClick('u')">U</button>
+    <p id="vowelWords"></p>
+    <div class="arrow-btn" onclick="goToPage(2)">➡</div>
+  </div>
+</div>
+
+<!-- PAGE 2 -->
+<div id="page2" class="page">
+  <div class="section">
+    <div class="decor-layer">
+    <img src="images/balloon.png" class="floating-balloon" style="left:5%;">
+    <img src="images/balloon.png" class="floating-balloon" style="right:5%; animation-delay:2s;">
+  </div>
+   <!-- 💃 Dancing celebration character -->
+<div id="dance-right">
+  <img src="images/dance.gif" alt="Good Job!" />
+</div>
+
+
+    <h2>🎮 Build the CVC Word</h2>
+    <p id="hint"></p>
+
+    <button class="letter" onclick="addLetter('c')">C</button>
+    <button class="letter" onclick="addLetter('a')">A</button>
+    <button class="letter" onclick="addLetter('t')">T</button>
+    <button class="letter" onclick="addLetter('b')">B</button>
+    <button class="letter" onclick="addLetter('d')">D</button>
+    <button class="letter" onclick="addLetter('o')">O</button>
+    <button class="letter" onclick="addLetter('g')">G</button>
+    <button class="letter" onclick="addLetter('s')">S</button>
+    <button class="letter" onclick="addLetter('u')">U</button>
+    <button class="letter" onclick="addLetter('n')">N</button>
+
+    <div id="word"></div>
+    <div id="imageBox"></div>
+
+    <button onclick="checkWord()">Check</button>
+    <button onclick="clearWord()">Clear</button>
+
+    <p id="feedback"></p>
+    <p id="stars">⭐ Stars: 0</p>
+
+    <div class="arrow-btn" onclick="goToPage(1)">⬅</div>
+    <div class="arrow-btn" onclick="goToPage(3)">➡</div>
+  </div>
+</div>
+
+<!-- PAGE 3 -->
+<div id="page3" class="page">
+  <div class="section">
+    <div class="decor-layer">
+    <img src="images/balloon.png" class="floating-balloon" style="left:5%;">
+    <img src="images/balloon.png" class="floating-balloon" style="right:5%; animation-delay:2s;">
+  </div>
+    <h2>🧠 Identify the Correct Word</h2>
+    <div id="quizImage"></div>
+    <div id="options"></div>
+    <p id="quizFeedback"></p>
+    <div class="arrow-btn" onclick="goToPage(2)">⬅</div>
+    <div class="arrow-btn" onclick="goToPage(4)">➡</div>
+  </div>
+</div>
+
+<!-- PAGE 4 : AI TEACHER VIDEO -->
+<!-- PAGE 4 : AI TEACHER VIDEO -->
+<div id="page4" class="page">
+  <div class="section">
+    <h2>🤖 AI Teacher Lesson</h2>
+
+    <!-- VIDEO AREA -->
+    <div class="video-wrapper">
+
+      
+      <!-- VIDEO BOX -->
+      <div id="scene" class="video-box">
+        <div id="sceneText">Hello kids! 👋</div>
+        <div id="videoImage"></div>
+      </div>
+
+      <!-- TEACHER (behind video, visible) -->
+      <img src="images/teacher.png" class="teacher" alt="Teacher">
+
+
+      <!-- PLAY BUTTON -->
+      <button id="playOverlay"
+              class="play-overlay"
+              onclick="playLesson()">▶</button>
+
+      <!-- RIGHT SIDE CONTROLS -->
+      <div class="video-controls">
+        <button id="muteBtn"
+                class="mute-btn"
+                onclick="toggleMute()"
+                style="display:none;">🔊</button>
+
+        <button id="pauseBtn"
+                class="pause-btn"
+                onclick="togglePause()"
+                style="display:none;">
+          <span class="icon">⏸</span>
+          <span class="text">Pause</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- ⬅ BACK ARROW (OUTSIDE video) -->
+    <div class="arrow-btn" onclick="goToPage(3)">⬅</div>
+
+  </div>
+</div>
+
+
+
+<script>
+function goToPage(n){
+  // hide all pages
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+
+  // show selected page
+  const page = document.getElementById('page' + n);
+  page.classList.add('active');
+
+  // 🔄 RESET AI LESSON when leaving or entering
+  if(n !== 4){
+    resetLesson();
+  }
+}
+
+
+function speak(text){
+  if(isMuted) return;   // 🔴 BLOCK SPEECH WHEN MUTED
+
+  speechSynthesis.cancel();
+  const msg = new SpeechSynthesisUtterance();
+  msg.text = text;
+  msg.lang = "en-US";
+  msg.rate = 0.85;
+  msg.pitch = 1.1;
+  speechSynthesis.speak(msg);
+}
+
+
+
+function vowelClick(v){
+ const ex={a:"cat, bat",e:"bed, pen",i:"pin, sit",o:"dog, pot",u:"sun, cup"};
+ speak(v);
+ document.getElementById("vowelWords").innerText="Examples: "+ex[v];
+}
+
+let stars=0, word="";
+const allWords=[
+ {text:"cat",img:"images/cat.png",sound:"sounds/cat.mp3"},
+ {text:"bat",img:"images/bat1.png",sound:"sounds/bat.mp3"},
+ {text:"dog",img:"images/dog.png",sound:"sounds/dog.mp3"},
+ {text:"sun",img:"images/sun.png",sound:"sounds/sun.mp3"}
+];
+let pool=[...allWords], current={};
+
+pickWord();
+function pickWord(){
+ if(pool.length===0) pool=[...allWords];
+ current=pool.splice(Math.floor(Math.random()*pool.length),1)[0];
+ document.getElementById("hint").innerText="Hint: ("+current.text.toUpperCase()+")";
+ clearWord();
+}
+
+function addLetter(l){
+ word+=l;
+ document.getElementById("word").innerText=word;
+ speak(l);
+}
+
+function clearWord(){
+ word="";
+ document.getElementById("word").innerText="";
+ document.getElementById("imageBox").innerHTML="";
+}
+
+function checkWord(){
+  if(word === current.text){
+  // 🔊 pronounce the word once
+speak(current.text);
+
+// 🔊 play word sound once
+const audio = new Audio(current.sound);
+audio.play();
+
+    // ⭐ increase stars
+    stars++;
+    const starBox = document.getElementById("stars");
+    starBox.innerText = "⭐ Stars: " + stars;
+    starBox.classList.remove("star-pop");
+    void starBox.offsetWidth;
+    starBox.classList.add("star-pop");
+
+    // 🖼 show image
+    document.getElementById("imageBox").innerHTML =
+      `<img src="${current.img}">`;
+
+    // 🎉 feedback
+    document.getElementById("feedback").innerText = "🎉 Correct!";
+
+    // 💃 show sliding dance sticker
+    const dance = document.getElementById("dance-right");
+    if(dance){
+      dance.style.display = "block";
+      setTimeout(() => {
+        dance.style.display = "none";
+      }, 2000);
+    }
+
+    // ⏭ NEXT QUESTION after 2 sec
+    setTimeout(() => {
+      document.getElementById("feedback").innerText = "";
+      clearWord();
+      pickWord();
+    }, 2200);
+
+  } else {
+    document.getElementById("feedback").innerText = "❌ Try Again!";
+  }
+}
+
+
+/* QUIZ */
+let quizWord;
+function loadQuiz(){
+ quizWord=allWords[Math.floor(Math.random()*allWords.length)];
+ document.getElementById("quizImage").innerHTML=`<img src="${quizWord.img}">`;
+
+ let options=[quizWord.text];
+ while(options.length<3){
+  let w=allWords[Math.floor(Math.random()*allWords.length)].text;
+  if(!options.includes(w)) options.push(w);
+ }
+ options.sort(()=>Math.random()-0.5);
+
+ document.getElementById("options").innerHTML="";
+ options.forEach(o=>{
+  let b=document.createElement("button");
+  b.className="option";
+  b.innerText=o.toUpperCase();
+  b.onclick=()=>checkQuiz(o);
+  document.getElementById("options").appendChild(b);
+ });
+}
+loadQuiz();
+
+function checkQuiz(ans){
+  if(ans === quizWord.text){
+
+    stars++;
+    document.getElementById("stars").innerText = "⭐ Stars: " + stars;
+    document.getElementById("quizFeedback").innerText = "🎉 Correct!";
+
+    // 🔊 PRONOUNCE WORD
+    speak(quizWord.text);
+
+    // 🔊 PLAY SOUND
+    const audio = new Audio(quizWord.sound);
+    audio.play();
+
+    setTimeout(loadQuiz, 2000);
+  }
+  else{
+    document.getElementById("quizFeedback").innerText = "❌ Try again!";
+  }
+}
+
+
+/* VIDEO */
+const lessonSteps = [
+  { text: "Hello kids" },
+
+  { text: "We learn C V C words" },
+
+  { text: "C V C means sound, vowel, sound" },
+
+  { text: "Listen and say with me" },
+
+  {
+    text: "C A T",
+    sayWord: "cat",
+    image: "images/cat.png",
+    sound: "sounds/cat.mp3"
+  },
+
+  {
+    text: "B A T",
+    sayWord: "bat",
+    image: "images/bat1.png",
+    sound: "sounds/bat.mp3"
+  },
+
+  {
+    text: "D O G",
+    sayWord: "dog",
+    image: "images/dog.png",
+    sound: "sounds/dog.mp3"
+  },
+
+  {
+    text: "S U N",
+    sayWord: "sun",
+    image: "images/sun.png",
+    sound: "sounds/sun.mp3"
+  },
+
+  { text: "Good job" }
+];
+
+
+let step = 0;
+let lessonTimer = null;
+let isPaused = false;
+let isMuted = false;
+let currentAudio = null;
+
+function playLesson(){
+  document.getElementById("playOverlay").style.display = "none";
+  document.getElementById("pauseBtn").style.display = "block";
+  document.getElementById("muteBtn").style.display = "flex";
+  step = 0;
+  isPaused = false;
+  playStep();
+}
+
+function playStep(){
+  if(isPaused) return;
+
+  if(step >= lessonSteps.length){
+    document.getElementById("playOverlay").style.display = "block";
+    document.getElementById("pauseBtn").style.display = "none";
+    document.getElementById("muteBtn").style.display = "none";
+    return;
+  }
+
+  const s = lessonSteps[step];
+  const sceneBox = document.getElementById("scene");
+  const imageBox = document.getElementById("videoImage");
+
+ document.getElementById("sceneText").textContent = s.text;
+  imageBox.innerHTML = "";
+
+  speak(s.text);
+
+  if(s.image){
+    imageBox.innerHTML = `<img src="${s.image}">`;
+  }
+
+  if(s.sayWord){
+    setTimeout(() => { if(!isPaused) speak(s.sayWord); }, 900);
+  }
+
+  if(s.sound){
+  setTimeout(() => {
+    if(!isPaused && !isMuted){
+      if(currentAudio){
+        currentAudio.pause();
+        currentAudio.currentTime = 0;
+      }
+      currentAudio = new Audio(s.sound);
+      currentAudio.play();
+    }
+  }, 1500);
+}
+
+
+  step++;
+  lessonTimer = setTimeout(playStep, 3000);
+}
+
+function togglePause(){
+  isPaused = !isPaused;
+
+  const btn = document.getElementById("pauseBtn");
+  const icon = btn.querySelector(".icon");
+  const text = btn.querySelector(".text");
+
+if(isPaused){
+  icon.innerText = "▶";
+  text.innerText = "Resume";
+  btn.classList.add("paused");
+
+  speechSynthesis.cancel();
+  clearTimeout(lessonTimer);
+
+  if(currentAudio){
+    currentAudio.pause();
+    currentAudio.currentTime = 0;
+  }
+}
+else{
+  icon.innerText = "⏸";
+  text.innerText = "Pause";
+  btn.classList.remove("paused");
+
+  playStep();
+}
+}
+
+function toggleMute(){
+  isMuted = !isMuted;
+  const muteBtn = document.getElementById("muteBtn");
+
+  if(isMuted){
+    muteBtn.innerText = "🔇";
+
+    // stop voice
+    speechSynthesis.cancel();
+
+    // stop audio
+    if(currentAudio){
+      currentAudio.pause();
+      currentAudio.currentTime = 0;
+    }
+  }else{
+    muteBtn.innerText = "🔊";
+  }
+}
+
+
+function replayLesson(){
+  speechSynthesis.cancel();
+  clearTimeout(lessonTimer);
+  step = 0;
+  isPaused = false;
+  playStep();
+}
+
+function skipStep(){
+  speechSynthesis.cancel();
+  clearTimeout(lessonTimer);
+  playStep();
+}
+
+  
+
+
+function runLesson(){
+  if(step >= lessonSteps.length){
+    document.getElementById("playOverlay").style.display = "block";
+    return;
+  }
+
+  const currentStep = lessonSteps[step];
+  const sceneBox = document.getElementById("scene");
+  const imageBox = document.getElementById("videoImage");
+
+  sceneBox.firstChild.textContent = currentStep.text;
+  imageBox.innerHTML = "";
+
+  speak(currentStep.text);
+
+  // 👉 If this step has image + sound
+  if(currentStep.image){
+    setTimeout(()=>{
+      imageBox.innerHTML = `<img src="${currentStep.image}">`;
+    },800);
+  }
+
+  // 👉 Say blended word clearly
+  if(currentStep.sayWord){
+    setTimeout(()=>{
+      speak(currentStep.sayWord);
+    },1200);
+  }
+
+  // 👉 Play animal sound
+  if(currentStep.sound){
+    setTimeout(()=>{
+      new Audio(currentStep.sound).play();
+    },1800);
+  }
+
+  step++;
+  setTimeout(runLesson,3000);
+}
+
+
+
+  function createStarInActivePage(){
+  const activePage = document.querySelector(".page.active");
+  if(!activePage) return;
+
+  const section = activePage.querySelector(".section");
+  const decorLayer = section.querySelector(".decor-layer");
+  if(!decorLayer) return;
+
+  // collect ALL interactive elements
+  const interactive = section.querySelectorAll(
+    "button, .letter, .vowel, .option"
+  );
+
+  const sectionRect = section.getBoundingClientRect();
+
+  // build forbidden zones
+  const forbidden = [];
+  interactive.forEach(el => {
+    const r = el.getBoundingClientRect();
+    forbidden.push({
+      left: r.left,
+      right: r.right,
+      top: r.top,
+      bottom: r.bottom
+    });
+  });
+
+  const star = document.createElement("img");
+  star.src = "images/star.png";
+  star.className = "random-star";
+
+  let safe = false;
+  let x, y;
+  let tries = 0;
+
+  while(!safe && tries < 30){
+    x = Math.random() * sectionRect.width;
+    y = Math.random() * sectionRect.height;
+
+    const absX = sectionRect.left + x;
+    const absY = sectionRect.top + y;
+
+    // check against forbidden zones
+    safe = forbidden.every(zone =>
+      absX < zone.left - 30 ||
+      absX > zone.right + 30 ||
+      absY < zone.top - 30 ||
+      absY > zone.bottom + 30
+    );
+
+    tries++;
+  }
+
+  if(!safe) return;
+
+  star.style.left = x + "px";
+  star.style.top = y + "px";
+
+  decorLayer.appendChild(star);
+
+  // stay 2–4 seconds
+  setTimeout(() => {
+    star.remove();
+  }, 2000 + Math.random() * 2000);
+}
+
+// ⭐ run continuously
+setInterval(createStarInActivePage, 3000);
+
+function resetLesson(){
+  // stop speech
+  speechSynthesis.cancel();
+
+  // stop timers
+  clearTimeout(lessonTimer);
+
+  // stop audio
+  if(currentAudio){
+    currentAudio.pause();
+    currentAudio.currentTime = 0;
+    currentAudio = null;
+  }
+
+  // reset state
+  step = 0;
+  isPaused = false;
+
+  // reset UI
+  document.getElementById("playOverlay").style.display = "block";
+  document.getElementById("pauseBtn").style.display = "none";
+  document.getElementById("muteBtn").style.display = "none";
+
+  // reset text & image
+  document.getElementById("sceneText").textContent = "Hello kids! 👋";
+  document.getElementById("videoImage").innerHTML = "";
+}
+
+
+</script>
+</body>
+</html>
